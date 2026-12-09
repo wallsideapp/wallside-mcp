@@ -77,7 +77,7 @@ Merge the same server object into your client's `mcpServers` map (or HTTP server
 
 - `search_artworks` — Search 10,000+ public-domain museum paintings by title, artist, museum, mood, `aspect`, `tone`, or `brightness` across 10 languages.
 - `search_tv_art` — Browse landscape paintings curated for 4K 16:9 Frame TVs by theme or keyword.
-- `get_artwork` — Fetch live metadata, museum credit, source/license links, and framing deep link by canonical `slug`.
+- `get_artwork` — Fetch live metadata, museum credit, canonical page link (`url`), and framing deep link (`framingToolUrl`) by canonical `slug`.
 - `get_today_artwork` — Fetch today's featured curated painting (`Asia/Shanghai` calendar day).
 - `calculate_framing_spec` — Calculate custom framing shop cut dimensions in `mm`, `cm`, or `in`.
 - `match_wall_palette` — Match a 6-digit hex wall color or preset swatch to frame finish, mat board, artwork direction, and glazing.
@@ -90,6 +90,6 @@ For best tool chaining, quota efficiency, and attribution formatting, also read 
 
 ## Attribution, Safety, and Fair Use
 
-- Always preserve the artist name, museum credit line, `sourceUrl`, `licenseUrl`, and canonical `url` on `thewallside.com` when presenting artworks.
+- Credit the artist, year, museum `creditLine`, and `license` in plain text, and link users to the canonical `url` on `thewallside.com` (for viewing, full provenance/license links, and downloading) plus `framingToolUrl` for framing previews. Only surface inline `sourceUrl` / `licenseUrl` links when returned by the tool for attribution-link licenses (such as `CC BY`). Do not present raw CDN `imageUrl` links as download buttons.
 - Search results omit sensitive historical imagery by default; `get_artwork` withholds direct image URLs for flagged works.
 - Repeated semantic searches are cached at the edge for 60 minutes. If a response includes `semanticLimited: true`, inform the user briefly and retry with artist, title, or museum keywords.

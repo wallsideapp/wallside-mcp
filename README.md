@@ -74,6 +74,7 @@ url = "https://thewallside.com/mcp"
 
 ## Example Prompts
 
+- **Room photo mockup**: *(Attach a photo of your wall)* *"Sample my wall color, match a walnut or oak frame finish, recommend 3 calm horizontal museum paintings for above this piano, and preview the top pick framed on my wall."*
 - **Room styling & gallery wall**: *"My living room wall is #E9E5DA and my sofa is 220 cm wide. Recommend a frame finish, find 4 warm horizontal museum landscapes, and calculate triptych hanging hook coordinates."*
 - **Artist lookup & shop spec sheet**: *"Find four Monet paintings, inspect the museum credit and license for the first one, and calculate a weighted-bottom framing spec sheet for a 40 × 50 cm print."*
 - **4K Frame TV art**: *"Suggest 5 horizontal flower paintings suited for a 4K 16:9 Frame TV, with titles, artists, aspect ratios, and links to download."*
@@ -86,7 +87,7 @@ url = "https://thewallside.com/mcp"
 | :--- | :--- | :--- | :--- |
 | `search_artworks` | Artwork | Search 10,000+ public-domain paintings by keyword, mood, `aspect`, `tone`, or `brightness` in 10 languages. | [Browse](https://thewallside.com/artworks/all/) |
 | `search_tv_art` | Artwork | Browse landscape museum paintings curated for 4K 16:9 art TVs by theme or keyword. | [Frame TV](https://thewallside.com/tv-art/) |
-| `get_artwork` | Artwork | Fetch live metadata, dimensions, museum credit, source/license URLs, and framing deep link by `slug`. | [Artworks](https://thewallside.com/artworks/) |
+| `get_artwork` | Artwork | Fetch live metadata, dimensions, museum credit, canonical page link, and framing deep link by `slug`. | [Artworks](https://thewallside.com/artworks/) |
 | `get_today_artwork` | Artwork | Return today's featured painting (`Asia/Shanghai` calendar day) with editorial and framing notes. | [Today](https://thewallside.com/today/) |
 | `calculate_framing_spec` | Framing | Compute outer frame, rebate seat, mat cutout opening, visible artwork, and backing dimensions (`mm`, `cm`, `in`). | [Spec Sheet](https://thewallside.com/tools/framing-spec-sheet/) |
 | `match_wall_palette` | Framing | Match a 6-digit hex wall color or preset swatch to frame finish, mat board, artwork direction, and glazing via OKLab. | [Color Matcher](https://thewallside.com/tools/wall-color-matcher/) |
@@ -99,11 +100,11 @@ The four framing calculators share the same pure math modules exposed directly i
 
 ## Attribution, Safety & Fair Use
 
-- Every artwork includes museum attribution (`creditLine`), `sourceUrl`, `licenseUrl`, and its canonical link on `thewallside.com`. Please preserve credits when displaying results.
+- Every artwork includes plain-text museum attribution (`creditLine`), license label, and its canonical link on `thewallside.com` (for viewing, full provenance/license links, and downloading). Inline `sourceUrl` and `licenseUrl` fields are returned only when required by license (such as `CC BY`). Please keep user-facing viewing and download links pointed to `thewallside.com`.
 - Search tools exclude sensitive historical imagery by default; `get_artwork` omits direct image URLs for flagged items and links to the website warning page instead.
 - This is a free, shared public service with edge rate limiting and 60-minute semantic search caching. Repeated or high-volume bursts fall back gracefully to cached lexical matching (`semanticLimited: true`).
 - The server is hosted directly on Cloudflare Workers (`thewallside.com`); this repository tracks the public contract, install instructions, skill guide, and issue tracker (`support@thewallside.com`).
 
 ## License
 
-Documentation and contract files in this repository are licensed under the [MIT License](./LICENSE). Individual museum artworks remain subject to their respective public-domain dedications or open-access licenses linked in each tool response.
+Documentation and contract files in this repository are licensed under the [MIT License](./LICENSE). Individual museum artworks remain subject to their respective public-domain dedications or open-access licenses documented on each canonical page on `thewallside.com`.
