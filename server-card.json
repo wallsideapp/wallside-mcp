@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "serverInfo": {
+    "name": "wallside",
+    "title": "Wallside (尺幅)",
+    "version": "2026-12-09.13",
+    "description": "Read-only public-domain museum art search and custom picture-framing calculators for thewallside.com.",
+    "websiteUrl": "https://thewallside.com"
+  },
+  "protocolVersions": [
+    "2026-07-28",
+    "2025-11-25"
+  ],
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://thewallside.com/mcp",
+    "stateless": true
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false
+  },
+  "documentationUrl": "https://thewallside.com/tools/mcp/"
+}
