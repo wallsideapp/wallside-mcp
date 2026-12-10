@@ -75,9 +75,10 @@ Merge the same server object into your client's `mcpServers` map (or HTTP server
 
 ## Available Read-Only Tools
 
-- `search_artworks` — Search 10,000+ public-domain museum paintings by title, artist, museum, mood, `aspect`, `tone`, or `brightness` across 10 languages.
+- `search_artworks` — Search 10,000+ public-domain museum paintings by title, artist, museum, mood, `aspect`, `tone`, `brightness`, OKLab `wallHex` harmony, minimum printable cm at 180/240/300 DPI, or `curation` (`all`, `home`, `hidden-gems`) across 10 languages.
+- `curate_wall_set` — Solve a cohesive `pair`, `triptych`, or `grid4` multi-frame gallery set using aspect-ratio spread, pairwise OKLab palette Chamfer distance, optional `wallHex` harmony, automatic ~67% span frame sizing, and numbered hanging hook coordinates.
 - `search_tv_art` — Browse landscape paintings curated for 4K 16:9 Frame TVs by theme or keyword.
-- `get_artwork` — Fetch live metadata, museum credit, canonical page link (`url`), and framing deep link (`framingToolUrl`) by canonical `slug`.
+- `get_artwork` — Fetch live metadata, max print cm at 300/240/180 DPI, museum credit, canonical page link (`url`), and room-prefilled framing deep link (`framingToolUrl`, supporting `wallHex`, `frame`, `mat`, `matColor`, `weighted`) by canonical `slug`.
 - `get_today_artwork` — Fetch today's featured curated painting (`Asia/Shanghai` calendar day).
 - `calculate_framing_spec` — Calculate custom framing shop cut dimensions in `mm`, `cm`, or `in`.
 - `match_wall_palette` — Match a 6-digit hex wall color or preset swatch to frame finish, mat board, artwork direction, and glazing.

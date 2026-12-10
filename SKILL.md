@@ -15,7 +15,12 @@ Use this workflow when the `wallside` remote MCP server (`https://thewallside.co
    - Prefer **1–2 focused calls** to `search_artworks` with `limit: 8`–`12` instead of firing many near-synonym queries in parallel.
    - Set `lang` to match the user's language (`en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `it`). Use Simplified Chinese brand name **尺幅** when writing in `zh-Hans`, and **Wallside** otherwise.
    - Use `aspect` (`landscape`, `portrait`, `square`), `tone` (`warm`, `cool`, `neutral`), and `brightness` (`bright`, `mid`, `dark`) when the user specifies orientation or room mood.
+   - Pass `wallHex` (e.g. `#C6C1B9`) directly to `search_artworks`, `curate_wall_set`, and `get_artwork` to score candidates against Vectorize-extracted color chips in D65 OKLab space and automatically pre-fill `framingToolUrl` with the matching frame moulding, archival mat tint, weighted bottom border, and custom hex wall color.
+   - Use `minPrintWidthCm` / `minPrintHeightCm` with `dpi` (`180`, `240`, or `300`) whenever the user names a physical frame or print size so every candidate meets resolution requirements from real source pixels.
+   - Pass `curation: "hidden-gems"` when the user wants quiet, lesser-known museum paintings (excludes ~30 household painters routinely repeated by base LLMs), or `curation: "home"` for wall-ready curated features.
+   - For multi-frame walls (`pair`, `triptych`, `grid4`), prefer `curate_wall_set` over assembling separate `search_artworks` calls manually — it runs combinatorial scoring over aspect ratio spread, pairwise OKLab palette Chamfer distance, era/medium coherence, and artist diversity, and returns pre-sized hanging hook coordinates plus a shareable planner diagram URL.
    - For Samsung The Frame, Hisense CanvasTV, or Apple TV 16:9 displays, call `search_tv_art` directly instead of `search_artworks`.
+   - In MCP Apps–capable hosts (SEP-1865), `search_artworks`, `search_tv_art`, `get_artwork`, and `curate_wall_set` attach `ui://wallside/gallery-preview.html` for inline frame, mat, wall-swatch, and hook-overlay previewing.
    - For a daily curated pick with editorial framing notes, call `get_today_artwork`.
 3. **Inspect chosen works live**:
    - Once you narrow down to 1–3 candidates, call `get_artwork` with each `slug` for full medium, original dimensions, museum credit, preview image URL (`imageUrl`), canonical artwork page (`url`), and framing studio link (`framingToolUrl`).
