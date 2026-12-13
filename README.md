@@ -85,7 +85,7 @@ url = "https://thewallside.com/mcp"
 
 ## Available Read-Only Tools (9)
 
-In hosts that support **MCP Apps (SEP-1865)**, visual catalog tools attach `ui://wallside/gallery-preview.html` (`text/html;profile=mcp-app`) for inline interactive previewing with wall color swatches, all six frame mouldings, mat border toggles (`weighted` / `even` / `none`), hanging hook overlays, and live `calculate_framing_spec` calls — sandboxed with strict CSP (`connectDomains: []`).
+In hosts that support **MCP Apps (SEP-1865)**, all six visual tools (`search_artworks`, `search_tv_art`, `get_artwork`, `get_today_artwork`, `curate_wall_set`, and `plan_gallery_wall`) attach `ui://wallside/gallery-preview.html` (`text/html;profile=mcp-app`) for inline interactive previewing with real solid-wood 9-slice frame textures, wall color swatches, mat border toggles (`weighted` / `even` / `none`), furniture-scale multi-frame elevations, hanging hook overlays, and live `calculate_framing_spec` / `curate_wall_set` calls — sandboxed with strict CSP (`connectDomains: []`).
 
 | Tool | Category | Description | Web Version |
 | :--- | :--- | :--- | :--- |

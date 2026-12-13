@@ -3,9 +3,9 @@
   "serverInfo": {
     "name": "wallside",
     "title": "Wallside (尺幅)",
-    "version": "2026-12-11.2",
-    "description": "Read-only public-domain museum art search and custom picture-framing calculators for thewallside.com.",
-    "websiteUrl": "https://thewallside.com"
+    "version": "2026-12-13.2",
+    "websiteUrl": "https://thewallside.com",
+    "description": "Read-only public-domain museum art search and custom picture-framing calculators for thewallside.com."
   },
   "protocolVersions": [
     "2026-07-28",
